@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MEVIUS2: Practical Open-Source Quadruped Robot with Sheet Metal Welding and Multimodal Perception</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+
+    <link rel="canonical" href="https://haraduka.github.io/mevius2-hardware">
+    <meta property="og:url" content="https://haraduka.github.io/mevius2-hardware" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="MEVIUS2: Practical Open-Source Quadruped Robot with Sheet Metal Welding and Multimodal Perception" />
+    <meta property="og:description" content="MEVIUS and MEVIUS2 : Open-source quadruped robot with Spot-class size, welded sheet-metal structure, and LiDAR + HDR camera perception." />
+    <meta property="og:image" content="https://haraduka.github.io/mevius2-hardware/assets/img/mevius2.jpg" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-8 offset-lg-2 col-md-12">
+
+          <div class="text-center">
+            <h1 class="mt-5"><b>MEVIUS2:</b></h1>
+            <h2 class="mt-3"><b>Practical Open-Source Quadruped Robot</b></h2>
+            <h2 class="mt-3"><b>with Sheet Metal Welding and Multimodal Perception</b></h2>
+            <h4 class="mt-4 conf"><b>IEEE Robotics and Automation Practice (RA-P)</b></h4>
+            <ul class="list-inline mt-4 author-list">
+              <li class="list-inline-item author-item"><a class="author-link" href="https://haraduka.github.io" target="_blank">Kento Kawaharazuka</a></li>
+              <li class="list-inline-item ml-4 author-item"><a class="author-link" href="https://keitayoneda.github.io/" target="_blank">Keita Yoneda</a></li>
+              <li class="list-inline-item ml-4 author-item"><a class="author-link" href="https://shin0805.github.io/" target="_blank">Shintaro Inoue</a></li>
+              <li class="list-inline-item ml-4 author-item"><a class="author-link" href="https://tenrobo18.github.io/" target="_blank">Temma Suzuki</a></li>
+              <li class="list-inline-item ml-4 author-item"><span class="author-plain">Jun Oda</span></li>
+              <li class="list-inline-item ml-4 author-item"><span class="author-plain">Kei Okada</span></li>
+              <li class="mt-2">Department of Mechano-Informatics, The University of Tokyo</li>
+            </ul>
+            <ul class="list-inline mt-4">
+              <li class="list-inline-item">
+                <a href="assets/paper.pdf" target="_blank" class="btn btn-dark rounded-button">
+                  <i class="bi-link-45deg button-icon"></i> Paper PDF
+                </a>
+              </li>
+              <li class="list-inline-item">
+                <a href="https://ieeexplore.ieee.org/document/11429076" target="_blank" class="btn btn-dark rounded-button">
+                  <i class="bi-link-45deg button-icon"></i> RA-P
+                </a>
+              </li>
+              <li class="list-inline-item">
+                <a href="TODO" target="_blank" class="btn btn-dark rounded-button">
+                  <img class="button-icon" src="assets/css/arxiv-logomark-small@2x.png" alt="arXiv" style="width: 20px; height: 20px; margin-right: 5px;"> arXiv
+                </a>
+              </li>
+              <li class="list-inline-item">
+                <a href="https://youtu.be/xzfZkmQ2rrQ" target="_blank" class="btn btn-dark rounded-button">
+                  <i class="bi-youtube button-icon"></i> YouTube
+                </a>
+              </li>
+              <li class="list-inline-item">
+                <a href="https://github.com/haraduka/mevius2" target="_blank" class="btn btn-dark rounded-button">
+                  <i class="bi-github button-icon"></i> GitHub
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div align="center" class="row mt-4 mb-4">
+            <div class="col-lg-6 offset-lg-3">
+              <img src="assets/img/mevius2.jpg" class="img-fluid" alt="MEVIUS2 robot overview image">
+            </div>
+          </div>
+
+          <div class="col-lg-10 offset-lg-1"><hr class="mt-4 mb-4"></div>
+          <div class="col-lg-10 offset-lg-1">
+            <h4>Abstract</h4>
+            <p>
+  Various quadruped robots have been developed to date, and thanks to reinforcement learning, they are now capable of traversing diverse types of rough terrain.
+  In parallel, there is a growing trend of releasing these robot designs as open-source, enabling researchers to freely build and modify robots themselves.
+  However, most existing open-source quadruped robots have been designed with 3D printing in mind, resulting in structurally fragile systems that do not scale well in size, leading to the construction of relatively small robots.
+  Although a few open-source quadruped robots constructed with metal components exist, they still tend to be small in size and lack multimodal sensors for perception, making them less practical.
+  In this study, we developed MEVIUS2, an open-source quadruped robot with a size comparable to Boston Dynamics' Spot, whose structural components can all be ordered through e-commerce services.
+  By leveraging sheet metal welding and metal machining, we achieved a large, highly durable body structure while reducing the number of individual parts.
+  Furthermore, by integrating sensors such as LiDARs and a high dynamic range camera, the robot is capable of detailed perception of its surroundings, making it more practical than previous open-source quadruped robots.
+  We experimentally validated that MEVIUS2 can traverse various types of rough terrain and demonstrated its environmental perception capabilities.
+  All hardware, software, and training environments can be obtained from Supplementary Materials or https://github.com/haraduka/mevius2.
+            </p>
+          </div>
+
+          <div class="col-lg-10 offset-lg-1"><hr class="mt-4 mb-4"></div>
+          <div class="col-lg-10 offset-lg-1">
+            <h4>Design Overview</h4>
+            <p>
+              MEVIUS2 consists of 16 unique metal parts (excluding mirrored parts), including machined aluminum components and welded sheet-metal structures.
+              The Base-Link integrates leg, sensor, and circuit mount points into a single welded component to reduce part count and improve rigidity.
+            </p>
+            <div align="center" class="row mt-4 mb-4">
+              <div class="col-lg-12">
+                <img src="assets/img/mevius2-design.jpg" class="img-fluid" alt="Design overview of MEVIUS2">
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-10 offset-lg-1"><hr class="mt-4 mb-4"></div>
+          <div class="col-lg-10 offset-lg-1">
+            <h4>Metal Parts and Sheet Metal Welding</h4>
+            <p>
+              The robot uses 11 machined A7075 parts and 5 A5052 sheet-metal parts.
+              Three parts (Base-Link, Hip-Link, and Lidar-Cover) are fabricated by sheet metal welding.
+              This structure is key to scaling open-source quadrupeds to practical size and strength.
+            </p>
+            <div align="center" class="row mt-4 mb-4">
+              <div class="col-lg-8 offset-lg-2">
+                <img src="assets/img/mevius2-parts.jpg" class="img-fluid" alt="All metal components in MEVIUS2">
+              </div>
+            </div>
+            <div align="center" class="row mt-4 mb-4">
+              <div class="col-lg-8 offset-lg-2">
+                <img src="assets/img/mevius2-welding.jpg" class="img-fluid" alt="Sheet metal welding details">
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-10 offset-lg-1"><hr class="mt-4 mb-4"></div>
+          <div class="col-lg-10 offset-lg-1">
+            <h4>Multimodal Sensor Configuration</h4>
+            <p>
+              MEVIUS2 equips two Livox Mid-360 LiDAR sensors and one Tier IV C1 HDR RGB camera.
+              The sensor placement provides broad geometric and visual coverage for perception and elevation mapping.
+            </p>
+            <div align="center" class="row mt-4 mb-4">
+              <div class="col-lg-7 offset-lg-2">
+                <img src="assets/img/mevius2-sensors.jpg" class="img-fluid" alt="Sensor coverage of MEVIUS2">
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-10 offset-lg-1"><hr class="mt-4 mb-4"></div>
+          <div class="col-lg-10 offset-lg-1">
+            <h4>Circuit and Control Architecture</h4>
+            <p>
+              The platform uses 12 Robstride03 motors connected through two CAN-USB interfaces.
+            </p>
+            <div align="center" class="row mt-4 mb-4">
+              <div class="col-lg-8 offset-lg-2">
+                <img src="assets/img/mevius2-circuit.jpg" class="img-fluid" alt="Circuit configuration">
+              </div>
+            </div>
+            <p>
+              Policies are trained in IsaacGym, validated in MuJoCo with shared Python scripts, and then deployed to real hardware.
+            </p>
+            <div align="center" class="row mt-4 mb-4">
+              <div class="col-lg-8 offset-lg-2">
+                <img src="assets/img/mevius2-control.jpg" class="img-fluid" alt="Control architecture">
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-10 offset-lg-1"><hr class="mt-4 mb-4"></div>
+          <div class="col-lg-10 offset-lg-1">
+            <h4>Experiments</h4>
+            <p>
+              Hardware experiments and perception demos on MEVIUS2.
+            </p>
+            <div class="row mt-3 mb-2">
+              <div class="col-lg-12 mb-4">
+                <div class="video-card">
+                  <h5>Outside Stairs</h5>
+                  <video class="img-fluid" controls preload="metadata" playsinline>
+                    <source src="assets/img/outside_stairs_compressed.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="col-lg-12 mb-4">
+                <div class="video-card">
+                  <h5>Steep Slope</h5>
+                  <video class="img-fluid" controls preload="metadata" playsinline>
+                    <source src="assets/img/steep_slope_compressed.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="col-lg-12 mb-4">
+                <div class="video-card">
+                  <h5>Slippery Slope</h5>
+                  <video class="img-fluid" controls preload="metadata" playsinline>
+                    <source src="assets/img/slippery_slope_compressed.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="col-lg-12 mb-4">
+                <div class="video-card">
+                  <h5>Outdoor Experiments</h5>
+                  <video class="img-fluid" controls preload="metadata" playsinline>
+                    <source src="assets/img/outside_experiments_compressed.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="col-lg-12 mb-4">
+                <div class="video-card">
+                  <h5>Perception</h5>
+                  <video class="img-fluid" controls preload="metadata" playsinline>
+                    <source src="assets/img/perception_compressed.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-10 offset-lg-1"><hr class="mt-4 mb-4"></div>
+          <div class="col-lg-10 offset-lg-1">
+            <h4 id="bibtex">Bibtex</h4>
+            <pre>
+@article{kawaharazuka2026mevius2,
+  title={{MEVIUS2: Practical Open-Source Quadruped Robot with Sheet Metal Welding and Multimodal Perception}},
+  author={Kento Kawaharazuka and Keita Yoneda and Shintaro Inoue and Temma Suzuki and Jun Oda and Kei Okada},
+  journal={IEEE Robotics and Automation Practice},
+  year={2026},
+}
+            </pre>
+          </div>
+
+          <div class="col-lg-10 offset-lg-1"><hr class="mt-4 mb-4"></div>
+          <div class="col-lg-10 offset-lg-1 mb-5">
+            <h4 id="contact">Contact</h4>
+            <p>
+              If you have any questions, please feel free to contact
+              <a href="https://haraduka.github.io" target="_blank">Kento Kawaharazuka</a>
+              (kawaharazuka@jsk.imi.i.u-tokyo.ac.jp).
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
